@@ -55,6 +55,7 @@ class Jeepney(Vehicle):
             if distance_km > 4:
                 beyond_base_km = distance_km - 4
             return round(13.00 + (beyond_base_km * 1.80), 2)
+        return 0.0
 
     def describe(self):
         return f"Jeepney {self.get_plate_number()} | Route: {self.get_route()} | Seats: {self.get_capacity()}"

@@ -1,5 +1,5 @@
 # CS3 Pair Assessment: Fare System
-# Authors: Zian Yshmael G. Banal
+# Authors: Markus Kirby R. Asena, Zian Yshmael G. Banal
 # Section: Sodium
 
 from abc import ABC, abstractmethod
@@ -35,6 +35,30 @@ class Vehicle(ABC):
         pass
 
 # ===== Jeepney class (Developer A) =====
+
+class Jeepney(Vehicle):
+    """Jeepney subclass with Vehicle as parent"""
+
+    def __init__(self, plate_number, capacity, route):
+        super().__init__(plate_number, capacity)
+        self.__route = route
+
+    def get_route(self):
+        return self.__route
+
+    def set_route(self, route):
+        self.__route = route
+
+    def compute_fare(self, distance_km):
+        if type(distance_km) in (int, float) and distance_km > 0:
+            beyond_base_km = 0
+            if distance_km > 4:
+                beyond_base_km = distance_km - 4
+            return round(13.00 + (beyond_base_km * 1.80), 2)
+        return 0.0
+
+    def describe(self):
+        return f"Jeepney {self.get_plate_number()} | Route: {self.get_route()} | Seats: {self.get_capacity()}"
 
 # ===== Tricycle class (Developer B) =====
 

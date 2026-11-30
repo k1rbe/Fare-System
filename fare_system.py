@@ -50,11 +50,13 @@ class Tricycle(Vehicle):
         self.__barangay = barangay
     
     def compute_fare(self, distance_km):
-        if distance_km <= 2:
-            fare = 20.00
-        else:
-            fare = 20.00 + (distance_km - 2) * 5.00
-        return round(fare, 2)
+        if (type(distance_km) is int or type(distance_km) is float) and distance_km > 0:
+            if distance_km <= 2:
+                fare = 20.00
+            else:
+                fare = 20.00 + (distance_km - 2) * 5.00
+            return round(fare, 2)
+        return 0.0
     
     def describe(self):
         return (f"Tricycle {self.get_plate_number()} | Barangay: {self.__barangay} | Seats: {self.get_capacity()}")

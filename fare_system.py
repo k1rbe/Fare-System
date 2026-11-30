@@ -18,7 +18,7 @@ class Vehicle(ABC):
         self.__plate_number = plate_number
 
     def get_capacity(self):
-        return self.__get_capacity
+        return self.__capacity
 
     def set_capacity(self, capacity):
         if type(capacity) is int and capacity > 0:
